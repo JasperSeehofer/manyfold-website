@@ -1,0 +1,20 @@
+# Rust / Cargo
+/target
+Cargo.lock.bak
+
+# cargo-leptos
+/end2end/node_modules
+/node_modules
+/pkg
+/dist
+/target/site
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.local
