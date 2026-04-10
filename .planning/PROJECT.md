@@ -55,9 +55,9 @@ A prospect who reaches `manyfold.cc` in a browser learns within ten seconds what
 ## Constraints
 
 - **Tech stack**: Rust nightly (required by cargo-leptos) · edition 2024 · Leptos 0.8 SSR · Axum · cargo-leptos · Tailwind v4 (via cargo-leptos integration) · GSAP (npm) for sparse section transitions · Three.js (npm) for the one-shot hero animation — no database, no auth, no user sessions
-- **Timeline**: Public soft-launch targeted **2026-06-05** (Week 8 of [[self-employment-action-plan]]); blocked on Gewerbe Steuernummer from Finanzamt (expected late May)
+- **Timeline**: Public soft-launch targeted **2026-06-05** (Week 8 of [[self-employment-action-plan]]). **Not blocked on Steuernummer**: per research/PITFALLS.md, German Kleinunternehmer should *not* publish the Steuernummer on the §5 DDG Impressum — only USt-IdNr is required, and Kleinunternehmer without a USt-IdNr simply omit the line. Finanzamt timing is therefore off the critical path.
 - **Hosting**: Hetzner CX22 in Falkenstein (EU) — matches the EU-first value from the vault CLAUDE.md; Caddy reverse proxy with automatic Let's Encrypt TLS; systemd unit for the Leptos binary; `rsync`-over-SSH or a minimal GitHub Actions SSH workflow for deploy
-- **Legal**: §5 TMG Impressum required before go-live, includes Jasper's physical address, contact email, Gewerbe Steuernummer placeholder, §19 UStG Kleinunternehmer VAT exemption note; Datenschutzerklärung required once the contact form processes email addresses (GDPR personal data)
+- **Legal**: **§5 DDG** Impressum required before go-live (the Telemediengesetz was repealed 2024-05-14 and replaced by the Digitale-Dienste-Gesetz; every reference to §5 TMG in the idea doc and vault is now stale). Impressum must include `Jasper Seehofer / Manyfold`, physical address, contact email, §19 UStG Kleinunternehmer VAT exemption note. **Steuernummer must NOT be published** — only USt-IdNr is required, and Kleinunternehmer without one omit the line entirely. Datenschutzerklärung required once the contact form processes email addresses (GDPR personal data), with four distinct sub-sections (Server-Logfiles / Kontaktformular / Hosting / Betroffenenrechte) each citing the correct Art. 6 DSGVO Rechtsgrundlage; retention periods in the DSE must match Caddy's log-rotation window
 - **Performance**: SSR output must work with JS disabled (aside from hero animation); animations honor `prefers-reduced-motion` and run at most once per tab
 - **Repository**: public GitHub at `JasperSeehofer/manyfold-website` (already pushed 2026-04-11); CI minimum is `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` on every commit
 
@@ -65,6 +65,9 @@ A prospect who reaches `manyfold.cc` in a browser learns within ten seconds what
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| **Steuernummer omitted from Impressum** (corrected 2026-04-11 post-research) | Per German legal guidance (e-recht24, IHK, Händlerbund, it-recht-kanzlei), Kleinunternehmer publish only USt-IdNr; Steuernummer publication is not required and creates identity-theft risk. Unblocks launch from Finanzamt timing. | ✓ Good — unblocks timeline |
+| **§5 DDG instead of §5 TMG** in Impressum citations | TMG repealed 2024-05-14; DDG is successor statute. | ✓ Good — codified in PROJECT.md |
+| **Self-host fonts locally** (no Google Fonts CDN) | LG München I 2022-01-20 confirmed Google Fonts CDN is a GDPR violation; aligns with no-analytics / no-cookie-banner posture. | ✓ Good — codified |
 | Rust/Leptos 0.8 SSR instead of a JAMstack (Astro/Hugo) | Dogfoods the stack Jasper uses for product work; reinforces brand positioning as a Rust/AI consultant; reuses patterns from [[research-synergy]] | — Pending |
 | Hetzner CX22 Falkenstein single-host over cloud PaaS | EU-first value, cost control, full control over TLS and systemd; simpler than containerization for a 3-route site | — Pending |
 | No database, no auth, no analytics in v1 | Site is a brochure; any of these trigger a scope reconsideration gate | — Pending |
