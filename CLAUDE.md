@@ -33,6 +33,17 @@ This project is the first end-to-end pilot of the [[project-officer]] wiki-integ
 - **Animations honor `prefers-reduced-motion` and run at most once per tab** via a `sessionStorage` flag. No infinite loops, no re-trigger on route change. See [[project-officer]] → Static / Marketing Sites.
 - **Image pipeline**: run `oxipng -o 4 -strip all` on PNGs and `cwebp -q 85` on JPGs before commit. Consider a pre-commit hook.
 
+## Design System
+
+Design tokens, color, typography, spacing, and accessibility standards are inherited from the Manyfold wiki:
+- Token catalog + Tailwind `@theme` block: `../professional-vault/wiki/concepts/design-system.md`
+- Component rules: `../professional-vault/wiki/concepts/ui-guidelines.md`
+- Accessibility: `../professional-vault/wiki/concepts/accessibility-standards.md`
+
+This project uses **spacious** density (`py-16`/`py-24` sections, `gap-6` card grids, `text-lg` lead body).
+
+**UI-SPEC.md scope (`/gsd-ui-phase`):** Cover project-specific decisions only — page inventory (landing, projects, contact), hero animation, fold transitions, brand identity elements. Do not re-specify tokens, colors, typography, or accessibility rules already in the wiki.
+
 ## Commands
 
 - `cargo leptos watch` → serves on `:3000`, hot-reload on `:3001`
