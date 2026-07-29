@@ -36,9 +36,9 @@ This project is the first end-to-end pilot of the [[project-officer]] wiki-integ
 ## Design System
 
 Design tokens, color, typography, spacing, and accessibility standards are inherited from the Manyfold wiki:
-- Token catalog + Tailwind `@theme` block: `../professional-vault/wiki/concepts/design-system.md`
-- Component rules: `../professional-vault/wiki/concepts/ui-guidelines.md`
-- Accessibility: `../professional-vault/wiki/concepts/accessibility-standards.md`
+- Token catalog + Tailwind `@theme` block: `../garden/wiki/concepts/design-system.md`
+- Component rules: `../garden/wiki/concepts/ui-guidelines.md`
+- Accessibility: `../garden/wiki/concepts/accessibility-standards.md`
 
 This project uses **spacious** density (`py-16`/`py-24` sections, `gap-6` card grids, `text-lg` lead body).
 
