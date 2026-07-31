@@ -2,15 +2,15 @@
 
 Marketing website for the **Manyfold** consulting brand — one-person B2B AI/physics consulting, operated as `Jasper Seehofer / Manyfold` under a German Kleingewerbe. One-page-plus-two, SSR-rendered in Rust/Leptos, hosted on Hetzner.
 
-This project is the first end-to-end pilot of the [[project-officer]] wiki-integrated workflow. The strategic brief lives in the wiki at `wiki/meta/manyfold-website-idea.md`; phase state lives in `.planning/ROADMAP.md` (created by `/gsd-new-project --auto`). **Do not duplicate phase lists in this file** — point at `.planning/ROADMAP.md` instead.
+This project is the first end-to-end pilot of the [[cross-project-memory]] wiki-integrated workflow. The strategic brief lives in the wiki at `wiki/meta/manyfold-website-idea.md`; phase state lives in `.planning/ROADMAP.md` (created by `/gsd-new-project --auto`). **Do not duplicate phase lists in this file** — point at `.planning/ROADMAP.md` instead.
 
 ## Stack
 
 - Rust nightly (required by cargo-leptos), edition 2024
 - Leptos 0.8 SSR on Axum, built with `cargo leptos`
 - Tailwind v4 (via cargo-leptos integration)
-- GSAP (npm) for sparse section transitions
-- Three.js (npm) for a one-shot unfolding-logo hero animation
+- CSS `@starting-style` + View Transitions API for sparse section transitions (GSAP dropped 2026-04-11 — Club licensing, guardrail G-02)
+- Three.js 0.183.2, **vendored** pinned ESM under `assets/js/vendor/` (no CDN), for a one-shot unfolding-logo hero animation
 - **No database, no auth, no user sessions, no analytics in v1**
 
 ## Architecture
@@ -30,7 +30,7 @@ This project is the first end-to-end pilot of the [[project-officer]] wiki-integ
 - **SSR-only `use` statements go inside `#[server]` function bodies, never at file top level.** Top-level `use` of a server-only crate (axum, sqlx, ...) breaks WASM compilation.
 - **Never hardcode server-fn URLs** in tests or JS glue. Leptos appends a recompile-varying hash suffix. Use the Rust client or discover the URL from the WASM binary if you must.
 - **`ActionForm` has no `class` prop.** Wrap it in a `<div>` for styling.
-- **Animations honor `prefers-reduced-motion` and run at most once per tab** via a `sessionStorage` flag. No infinite loops, no re-trigger on route change. See [[project-officer]] → Static / Marketing Sites.
+- **Animations honor `prefers-reduced-motion` and run at most once per tab** via a `sessionStorage` flag. No infinite loops, no re-trigger on route change. See [[cross-project-memory]] → Static / Marketing Sites.
 - **Image pipeline**: run `oxipng -o 4 -strip all` on PNGs and `cwebp -q 85` on JPGs before commit. Consider a pre-commit hook.
 
 ## Design System
@@ -70,7 +70,7 @@ This project uses **spacious** density (`py-16`/`py-24` sections, `gap-6` card g
 - Brand research & constraints: `wiki/analyses/manyfold-branding-research.md`
 - Cross-project patterns this project consumes: `wiki/meta/project-officer.md` → Leptos + Static / Marketing Sites subsections
 - Lifecycle model: `wiki/meta/project-lifecycle.md` (Planning → Bootstrap → Active)
-- First `/wiki-debrief` of this project is the pilot checkpoint — file template gaps, GSD ↔ wiki friction, and any new patterns encountered during bootstrap.
+- First `/chronicler` run of this project is the pilot checkpoint — file template gaps, GSD ↔ wiki friction, and any new patterns encountered during bootstrap.
 
 ## Scope guardrails
 
@@ -87,7 +87,7 @@ A minimal, SSR-rendered marketing website for **Manyfold**, a one-person B2B AI 
 
 ### Constraints
 
-- **Tech stack**: Rust nightly (required by cargo-leptos) · edition 2024 · Leptos 0.8 SSR · Axum · cargo-leptos · Tailwind v4 (via cargo-leptos integration) · GSAP (npm) for sparse section transitions · Three.js (npm) for the one-shot hero animation — no database, no auth, no user sessions
+- **Tech stack**: Rust nightly (required by cargo-leptos) · edition 2024 · Leptos 0.8 SSR · Axum · cargo-leptos · Tailwind v4 (via cargo-leptos integration) · CSS `@starting-style` + View Transitions API for sparse section transitions (GSAP dropped 2026-04-11 — Club-plugin licensing, guardrail G-02) · Three.js 0.183.2, vendored as pinned ESM under `assets/js/vendor/` (no npm delivery, no CDN), for the one-shot hero animation — no database, no auth, no user sessions
 - **Timeline**: Public soft-launch targeted **2026-06-05** (Week 8 of [[self-employment-action-plan]]). **Not blocked on Steuernummer**: per research/PITFALLS.md, German Kleinunternehmer should *not* publish the Steuernummer on the §5 DDG Impressum — only USt-IdNr is required, and Kleinunternehmer without a USt-IdNr simply omit the line. Finanzamt timing is therefore off the critical path.
 - **Hosting**: Hetzner CX22 in Falkenstein (EU) — matches the EU-first value from the vault CLAUDE.md; Caddy reverse proxy with automatic Let's Encrypt TLS; systemd unit for the Leptos binary; `rsync`-over-SSH or a minimal GitHub Actions SSH workflow for deploy
 - **Legal**: **§5 DDG** Impressum required before go-live (the Telemediengesetz was repealed 2024-05-14 and replaced by the Digitale-Dienste-Gesetz; every reference to §5 TMG in the idea doc and vault is now stale). Impressum must include `Jasper Seehofer / Manyfold`, physical address, contact email, §19 UStG Kleinunternehmer VAT exemption note. **Steuernummer must NOT be published** — only USt-IdNr is required, and Kleinunternehmer without one omit the line entirely. Datenschutzerklärung required once the contact form processes email addresses (GDPR personal data), with four distinct sub-sections (Server-Logfiles / Kontaktformular / Hosting / Betroffenenrechte) each citing the correct Art. 6 DSGVO Rechtsgrundlage; retention periods in the DSE must match Caddy's log-rotation window
@@ -115,11 +115,12 @@ A minimal, SSR-rendered marketing website for **Manyfold**, a one-person B2B AI 
 | `wasm-opt` (Binaryen) | `version_123` (cargo-leptos default) | WASM size optimisation | Auto-downloaded by cargo-leptos for release builds |
 | Caddy | **2.11.2** | Reverse proxy + automatic Let's Encrypt TLS | Latest stable; single-binary, native ACME, zero-config HTTPS — perfect for a single-host deploy |
 | systemd | host default (Debian 12 / Ubuntu 24.04 on Hetzner) | Process supervision | Single unit file, `Restart=always`, `DynamicUser=yes`, no container overhead |
-### Frontend JS (npm, bundled via cargo-leptos `js-dir` + `#[wasm_bindgen(module = "...")]` snippets or plain `<script>` tags in `assets-dir`)
+### Frontend JS (vendored pinned ESM under `assets/js/vendor/` — not npm-delivered at build time, not CDN-loaded at runtime)
 | Library | Version | Purpose | When to Use |
 |---------|---------|---------|-------------|
-| `three` | **0.183.2** | WebGL for hero unfolding-logo animation | Load only on `/`, gated by `prefers-reduced-motion` + `sessionStorage`, dynamically imported so the homepage still renders without WebGL |
-| `gsap` | **3.14.2** | Section-transition micro-interactions | Tree-shakable standard (MIT core). Use `gsap.from()` with `IntersectionObserver`; no ScrollTrigger club plugin needed for v1 |
+| `three` | **0.183.2** | WebGL for hero unfolding-logo animation | **Vendored** as a pinned ESM copy under `assets/js/vendor/` (not npm-bundled, not CDN — see What NOT to Use). Load only on `/`, gated by `prefers-reduced-motion` + `sessionStorage`, dynamically imported so the homepage still renders without WebGL |
+
+*GSAP was dropped 2026-04-11 (Club-plugin licensing trap, guardrail G-02). Section transitions use CSS `@starting-style` + the View Transitions API — no JS animation library.*
 ### Development & Deployment Tools
 | Tool | Purpose | Notes |
 |------|---------|-------|
@@ -155,7 +156,7 @@ A minimal, SSR-rendered marketing website for **Manyfold**, a one-person B2B AI 
 | cargo-leptos | Trunk + manual Tailwind CLI | Trunk is client-side only. cargo-leptos is the only serious option for SSR + WASM hydration + Tailwind in one command |
 | Tailwind v4 (CLI via cargo-leptos) | Vanilla CSS / Sass | Tailwind's design-token-in-CSS model (v4) aligns perfectly with the "one palette, two typefaces" brand constraint; Sass is still supported by cargo-leptos if preferred |
 | Three.js | Babylon.js, raw WebGL, wgpu via WASM | Three is the boring-correct choice for a 1–2 second hero; wgpu would quadruple bundle size |
-| GSAP | Motion One, anime.js, CSS `@keyframes` | GSAP's timeline API is overkill for v1 but well-documented. Motion One (8 kB) is the leaner alternative — reconsider in v2 |
+| CSS `@starting-style` + View Transitions API | GSAP, Motion One, anime.js | No JS animation library in v1 — GSAP was evaluated and dropped 2026-04-11 over the Club-plugin licensing trap (guardrail G-02). Revisit only if a transition genuinely cannot be expressed in CSS |
 | Caddy | nginx + certbot | nginx is more common but requires manual ACME + reloads. Caddy is strictly simpler for single-host |
 | systemd unit | Docker / docker-compose | Explicitly rejected in PROJECT.md — single binary on a single host does not benefit from containerisation |
 | rsync deploy | GitHub Actions SSH workflow | Actions is nicer once there are multiple contributors. For a solo v1, rsync from the dev machine is faster to set up |
@@ -185,8 +186,7 @@ A minimal, SSR-rendered marketing website for **Manyfold**, a one-person B2B AI 
 | `cargo-leptos` 0.3.6 | `wasm-bindgen` **=0.2.104** | cargo-leptos pins this; mismatches fail to link |
 | `cargo-leptos` 0.3.6 | Tailwind standalone v4.2.1 default (override to v4.2.2 with `LEPTOS_TAILWIND_VERSION`) | v3 binaries also work but use a different CLI flag shape — do not mix |
 | `cargo-leptos` 0.3.6 | Rust nightly (edition 2024) | Stable toolchain works for many projects but the `nightly` feature flag on leptos requires nightly |
-| Three.js 0.183.2 | Any modern browser (ES2020+) | No transpile step required if you target `type="module"` |
-| GSAP 3.14.2 | All evergreen browsers | Free MIT core is sufficient for v1; ScrollTrigger and premium plugins not needed |
+| Three.js 0.183.2 (vendored ESM) | Any modern browser (ES2020+) | No transpile step required if you target `type="module"` |
 | Caddy 2.11.2 | Let's Encrypt ACME v2 | Automatic, no extra config |
 ## Stack Confidence Assessment
 | Component | Confidence | Source |
@@ -201,7 +201,6 @@ A minimal, SSR-rendered marketing website for **Manyfold**, a one-person B2B AI 
 | cargo-leptos generates v3-format `tailwind.config.js` stub (gotcha) | HIGH | Direct read of `create_default_tailwind_config()` in `src/compile/tailwind.rs` |
 | wasm-bindgen 0.2.104 pin | HIGH | `src/config/version.rs` default on main |
 | three 0.183.2 | HIGH | registry.npmjs.org response 2026-04-11 |
-| gsap 3.14.2 | HIGH | registry.npmjs.org response 2026-04-11 |
 | Caddy 2.11.2 | HIGH | GitHub releases API 2026-04-11 |
 | systemd unit shape | MEDIUM | Standard Debian 12 patterns; Hetzner CX22 specifics not independently verified today but the shape is the Debian-default for a single Rust binary |
 | rsync deploy path | MEDIUM | Standard practice; owner will refine during deploy phase |

@@ -267,7 +267,7 @@ Four-phase structure, folding the 5-wave ARCHITECTURE.md build order.
 - LG München I, 2022-01-20, Az. 3 O 17493/20 — Google Fonts CDN ruling
 - /home/jasper/Repositories/manyfold-website/.planning/PROJECT.md (2026-04-11, post-corrections)
 - /home/jasper/Repositories/jasper_professional_vault/wiki/meta/manyfold-website-idea.md
-- Vault: [[manyfold-branding-research]], [[self-employment-action-plan]], [[manyfold-trademark-clearance]], [[project-officer]], [[wiki-integrated-session-workflow]]
+- Vault: [[manyfold-branding-research]], [[self-employment-action-plan]], [[manyfold-trademark-clearance]], [[cross-project-memory]], [[wiki-integrated-session-workflow]]
 
 ### Secondary (MEDIUM confidence)
 - tailwindlabs/tailwindcss discussions #15798 + #15855 — Leptos SSR + Tailwind v4 standalone CLI

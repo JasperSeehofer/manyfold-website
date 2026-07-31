@@ -18,3 +18,7 @@ Cargo.lock.bak
 # Environment
 .env
 .env.local
+
+# Agent custodial output
+.gardener-notes.md
+.cartographer-notes.md
